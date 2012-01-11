@@ -6,27 +6,35 @@ This small tutorial will give an overview on how to get started with Togglz.
 Installation
 ------------
 
-First add one of the following dependencies to your project:
+First add following dependencies to your project:
 
 ```
-<!-- CDI environments -->
+
+<!-- Togglz for Servlet environments (mandatory) -->
+<dependency>
+  <groupId>de.chkal.togglz</groupId>
+  <artifactId>togglz-servlet</artifactId>
+  <version>1.0.0.Alpha1</version>
+</dependency>
+
+<!-- CDI integration (optional) -->
 <dependency>
   <groupId>de.chkal.togglz</groupId>
   <artifactId>togglz-cdi</artifactId>
   <version>1.0.0.Alpha1</version>
 </dependency>
 
-<!-- Spring environments -->
+<!-- Spring integration (optional) -->
 <dependency>
   <groupId>de.chkal.togglz</groupId>
   <artifactId>togglz-spring</artifactId>
   <version>1.0.0.Alpha1</version>
 </dependency>
 
-<!-- Plain servlet environments -->
+<!-- JSF integration (optional) -->
 <dependency>
   <groupId>de.chkal.togglz</groupId>
-  <artifactId>togglz-servlet</artifactId>
+  <artifactId>togglz-jsf</artifactId>
   <version>1.0.0.Alpha1</version>
 </dependency>
 ```
@@ -41,10 +49,7 @@ The artifacts are available in this Maven repository:
 </repository>
 ```
 
-Configuration
--------------
-
-If you are deploying your application to a container that doesn't support Servlet 3.0 you have to add the following section to your `/WEB-INF/web.xml`:
+If you are deploying your application to a container that doesn't support *Servlet 3.0* you have to add the following section to your `/WEB-INF/web.xml`:
 
 ```
 <filter>
@@ -57,7 +62,10 @@ If you are deploying your application to a container that doesn't support Servle
 </filter-mapping>
 ```
 
-Now you have to create your feature enum class:
+Configuration
+-------------
+
+First create your feature enum class:
 
 ```
 public enum MyFeatures implements Feature {
@@ -103,3 +111,38 @@ See the following short description for a description of each method:
 * `getFeatureStateRepository()`: This method must return the feature state repository which is responsible to persist the state of features (is a feature enabled or disabled, for which users is it enabled, etc.)
 * `getFeatureUserProvider()`: This method returns a provider class that is responsible to tell the FeatureManager which is the *current user*.
 
+Usage
+-----
+
+Using Togglz is very simple. To check if a feature is active just call the `isActive()` method of the corresponding feature enum value:
+
+```
+if( MyFeatures.FEATURE_ONE.isActive() ) {
+  // new stuff here
+}
+```
+
+Admin Console
+-------------
+
+If you want to use the embedded administration console, you have to enable it using the following context parameter in you `/WEB-INF/web.xml`:
+
+```
+<context-param>
+  <param-name>de.chkal.togglz.ENABLE_ADMIN_UI</param-name>
+  <param-value>true</param-value>
+</context-param>
+```
+
+The admin console will be available in a virtual path named `togglz` within you application. So if you application is deployed to a context path named `myapp` within the container, you will have to use the following URL: [http://localhost:8080/myapp/togglz/](http://localhost:8080/myapp/togglz/)
+
+JSF integration
+---------------
+
+The JSF integration module of Togglz provides a very simple way to render page content depending on whether a feature is active or not:
+
+```
+<h:panelGroup rendered="#{features['FEATURE_ONE']}">
+  <!-- Some part of the page required for FEATURE_ONE -->
+</h:panelGroup>
+```
