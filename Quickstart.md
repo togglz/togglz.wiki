@@ -30,13 +30,6 @@ First add following dependencies to your project:
   <artifactId>togglz-spring</artifactId>
   <version>1.0.0.Alpha1</version>
 </dependency>
-
-<!-- JSF integration (optional) -->
-<dependency>
-  <groupId>de.chkal.togglz</groupId>
-  <artifactId>togglz-jsf</artifactId>
-  <version>1.0.0.Alpha1</version>
-</dependency>
 ```
 
 The artifacts are available in this Maven repository:
@@ -49,7 +42,8 @@ The artifacts are available in this Maven repository:
 </repository>
 ```
 
-If you are deploying your application to a container that doesn't support *Servlet 3.0* you have to add the following section to your `/WEB-INF/web.xml`:
+If you deploy your application to a Servlet 3.0 container, you won't have to do any further configuration.
+Otherwise you have to add the following filter declaration to your `/WEB-INF/web.xml`:
 
 ```
 <filter>
@@ -125,13 +119,28 @@ if( MyFeatures.FEATURE_ONE.isActive() ) {
 Admin Console
 -------------
 
-If you want to use the embedded administration console, you have to enable it using the following context parameter in you `/WEB-INF/web.xml`:
+To enable the embedded Togglz admin console, add the following dependency to your `pom.xml`:
 
 ```
-<context-param>
-  <param-name>de.chkal.togglz.ENABLE_ADMIN_UI</param-name>
-  <param-value>true</param-value>
-</context-param>
+<!-- Togglz Admin Console -->
+<dependency>
+  <groupId>de.chkal.togglz</groupId>
+  <artifactId>togglz-console</artifactId>
+  <version>1.0.0.Alpha1</version>
+</dependency> 
+```
+
+If you deploy your application to a Servlet 3.0 container, you won't have to do any further configuration. If your container doesn't support Servlet 3.0, you will have to add the `TogglzConsoleServlet` to your `/WEB-INF/web.xml` like this:
+
+```
+<servlet>
+  <servlet-name>TogglzConsoleServlet</servlet-name>
+  <servlet-class>de.chkal.togglz.console.TogglzConsoleServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+  <servlet-name>TogglzConsoleServlet</servlet-name>
+  <url-pattern>/togglz/*</url-pattern>
+</servlet-mapping>
 ```
 
 The admin console will be available in a virtual path named `togglz` within you application. So if you application is deployed to a context path named `myapp` within the container, you will have to use the following URL: [http://localhost:8080/myapp/togglz/](http://localhost:8080/myapp/togglz/)
@@ -139,7 +148,18 @@ The admin console will be available in a virtual path named `togglz` within you 
 JSF integration
 ---------------
 
-The JSF integration module of Togglz provides a very simple way to render page content depending on whether a feature is active or not:
+To make use of the JSF integration features, add the following module to your pom:
+
+```
+<!-- JSF integration -->
+<dependency>
+  <groupId>de.chkal.togglz</groupId>
+  <artifactId>togglz-jsf</artifactId>
+  <version>1.0.0.Alpha1</version>
+</dependency> 
+```
+
+The JSF integration provides a very simple way to render page content depending on whether a feature is active or not:
 
 ```
 <h:panelGroup rendered="#{features['FEATURE_ONE']}">
