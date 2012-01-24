@@ -8,5 +8,7 @@ Welcome to the togglz wiki!
 
 * [[Installation]]
 * [[Configuration]]
+* [[Usage]]
+* [[AdminConsole]]
 
 ****
