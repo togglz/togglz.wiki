@@ -19,18 +19,7 @@ You see that checking the feature state is very easy. You don't have to lookup a
 JSF integration
 ---------------
 
-To be able to use the JSF integration of Togglz, add the following module to your pom:
-
-```
-<!-- JSF integration -->
-<dependency>
-  <groupId>de.chkal.togglz</groupId>
-  <artifactId>togglz-jsf</artifactId>
-  <version>${togglz.version}</version>
-</dependency> 
-```
-
-The JSF integration provides a very simple way to render page content depending on whether a feature is active or not:
+The JSF integration module provides a very simple way to render page content depending on whether a feature is active or not:
 
 ```
 <h:panelGroup rendered="#{features['FEATURE_ONE']}">
