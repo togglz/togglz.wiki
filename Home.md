@@ -9,8 +9,8 @@ Welcome to the togglz wiki!
 * [[Installation]]
 * [[Configuration]]
 * [[Usage]]
-* [[AdminConsole]]
-* [[FeatureStateRepositories]]
+* [[Admin Console]]
+* [[Feature State Repositories]]
 
 
 
