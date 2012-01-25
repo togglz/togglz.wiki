@@ -46,6 +46,13 @@ If your application uses CDI or Spring, you will typically want to add the corre
   <artifactId>togglz-spring</artifactId>
   <version>${togglz.version}</version>
 </dependency>
+
+<!-- JSF integration (optional) -->
+<dependency>
+  <groupId>de.chkal.togglz</groupId>
+  <artifactId>togglz-jsf</artifactId>
+  <version>${togglz.version}</version>
+</dependency> 
 ```
 
 If you deploy your application to a container supporting Servlet 3.0, you won't have to do any further configuration. If your container doesn't support Servlet 3.0, you will have to add the following filter declaration to your `/WEB-INF/web.xml`:
