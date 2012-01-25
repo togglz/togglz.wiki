@@ -71,13 +71,9 @@ This method is the easiest to implement. It is used to tell Togglz about the fea
 
 This method allows you to select the feature state repository you would like to use. The feature state repository is responsible to persist the current state of you feature. It knows which features are enabled/disabled and knows about the optional user list that can be attached to a feature.
 
-Togglz ships with a number of default implementations:
+Togglz ships with a number of default implementations. Please refer to [[FeatureStateRepositories]] for details.
 
-* `InMemoryRepository`
-* `FileBasedRepository`
-* `JDBCFeatureStateRepository`
-
-This example shows how to configure a feature state repository that reads the current feature state from an external file.
+The example shows how to configure a feature state repository that reads the current feature state from an external file.
 
 ### getFeatureUserProvider()
 
