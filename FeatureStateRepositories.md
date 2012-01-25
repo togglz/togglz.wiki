@@ -45,3 +45,30 @@ public class FileBasedTogglzConfiguration implements FeatureManagerConfiguration
 
 }
 ```
+
+JDBCFeatureStateRepository
+--------------------------
+
+This repository is able to store the feature state in regular SQL database. The implementation uses the standard Java JDBC API and just requires you to specific a `DataSource`.
+
+It is very simple to setup this repository in a regular JEE environment. The following example shows how you can use the `@Resource` annotation to inject a JDBC Datasource bound to JNDI into your CDI-managed configuration class.
+
+```java
+@ApplicationScoped
+public class DatabaseTogglzConfiguration implements FeatureManagerConfiguration {
+
+    @Resource(mappedName = "jboss/datasources/ExampleDS")
+    private DataSource dataSource;
+
+    /* ..... */ 
+
+    @Override
+    public FeatureStateRepository getFeatureStateRepository() {
+        return new JDBCFeatureStateRepository(dataSource);
+    }
+
+}
+```
+
+Please note that you won't have to manually create any database tables for the repository to work correctly. `JDBCFeatureStateRepository` will automatically create the required table on the first connection to the database. 
+
