@@ -1,7 +1,11 @@
 Admin Console
 =============
 
-To enable the embedded Togglz admin console, add the following dependency to your `pom.xml`:
+Togglz comes with an embedded admin console that allows you to enable or disable features and edit the user list associated with every feature. The following screenshot shows the main page of the console.
+
+![admin-console](http://i.imgur.com/nUflJ.png)  
+
+To enable the Togglz admin console, add the following dependency to your `pom.xml`:
 
 ```
 <!-- Togglz Admin Console -->
