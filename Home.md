@@ -1,10 +1,12 @@
 Welcome to the togglz wiki!
 
+# Quickstart Tutorial
+
 * [[Quickstart]]
 
 ***
 
-# Documentation
+# Reference Guide
 
 * [[Installation]]
 * [[Configuration]]
