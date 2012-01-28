@@ -6,7 +6,7 @@ The configuration of Togglz is done using Java code. So you won't have to edit a
 Feature declaration
 -------------------
 
-Configuring Togglz requires you to implement two classes. The first class is the feature enum which declares the features you want to manage with Togglz. This enum is standard Java enum which implements the `Feature` interface.
+Configuring Togglz requires you to implement two classes. The first class is the feature enum which declares the features you want to manage with Togglz. This enum is a standard Java enum which implements the `Feature` interface.
 
 The following example shows a typical feature enum:
 
@@ -32,7 +32,7 @@ This example shows a feature enum declaring the features `FEATURE_ONE` and `FEAT
 * `@Label`: This annotation can be used to specify a human readable label for the feature. This label will for example be used in the Togglz Admin Console.
 * `@EnabledByDefault`: Typically a feature will be disabled per default if no other feature state has been persisted before. If you annotate a feature with this annotation, the feature will be enabled instead.  
 
-Beside the feature declaration a feature enum typically also declares a single public method called `isActive()`. This allows to check whether a feature is active or not simply by calling this method on the enum. You should typically add this method as it is to you feature enum without any modification. 
+Besides the feature declaration a feature enum typically also declares a single public method called `isActive()`. This allows to check whether a feature is active or not simply by calling this method on the enum. You should typically add this method as it is to your feature enum without any modification. 
 
 Implementing FeatureManagerConfiguration
 ----------------------------------------
@@ -65,19 +65,19 @@ Implementing the `FeatureManagerConfiguration` interface requires you to impleme
 
 ### getFeatureClass() 
 
-This method is the easiest to implement. It is used to tell Togglz about the feature enum class you want to use. Use return the Class object of your feature enum here.
+This method is the easiest to implement. It is used to tell Togglz about the feature enum class you want to use. You simply return the Class object of your feature enum here.
 
 ### getFeatureStateRepository()
 
-This method allows you to select the feature state repository you would like to use. The feature state repository is responsible to persist the current state of you feature. It knows which features are enabled/disabled and knows about the optional user list that can be attached to a feature.
+This method allows you to select the feature state repository you would like to use. The feature state repository is responsible to persist the current state of your features. It knows which features are enabled/disabled and knows about the optional user list that can be attached to a feature.
 
-Togglz ships with a number of default implementations. Please refer to [[FeatureStateRepositories]] for details.
+Togglz ships with a number of default implementations. Please refer to [[Feature-State-Repositories]] for details.
 
 The example shows how to configure a feature state repository that reads the current feature state from an external file.
 
 ### getFeatureUserProvider()
 
-This method returns an implementation of the `FeatureUserProvider` interface which is responsible to tell the FeatureManager which is the *current user*. Knowing about the current user is essential for Togglz because it is possible to enable feature only for specific users.
+This method returns an implementation of the `FeatureUserProvider` interface which is responsible to tell the FeatureManager who is the *current user*. Knowing about the current user is essential for Togglz because it is possible to enable features only for specific users.
 
 This example uses the `ServletFeatureUserProvider` as the feature user provider. This implementation uses the `HttpServletRequest.getUserPrincipal()` to obtain the current user. Other strategies for user authorization will be described in a later chapter.
 
@@ -88,11 +88,11 @@ After implementing the `FeatureManagerConfiguration` interface you need to tell 
 
 ### CDI
 
-If your are using CDI and included the Togglz CDI integration module in your application, you won't have to do anything. Togglz will automatically search for implementations of `FeatureManagerConfiguration` managed by the CDI container. As your implementation will typically have an empty default constructor, CDI will pick it up as an managed bean and Togglz will find it automatically. 
+If your are using CDI and included the Togglz CDI integration module in your application, you won't have to do anything. Togglz will automatically search for implementations of `FeatureManagerConfiguration` managed by the CDI container. As your implementation will typically have an empty default constructor, CDI will pick it up as a managed bean and Togglz will find it automatically. 
 
 ### Spring
 
-Togglz offers a special integration module for Spring. This module will automatically search for implementations of the `FeatureManagerConfiguration` in Spring's `ApplicationContext`. Therefor you just have to declare your implementation as a class managed by Spring. If you are using the Spring annotation support you can just add a `@Component` annotation to your class:
+Togglz offers a special integration module for Spring. This module will automatically search for implementations of the `FeatureManagerConfiguration` in Spring's `ApplicationContext`. Therefore you just have to declare your implementation as a class managed by Spring. If you are using the Spring annotation support you can just add a `@Component` annotation to your class:
 
 ```java
 @Component
