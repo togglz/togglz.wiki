@@ -11,7 +11,6 @@ Welcome to the togglz wiki!
 * [[Usage]]
 * [[Admin Console]]
 * [[Feature State Repositories]]
-
-
+* [[User Authentication]] - TODO
 
 ****
