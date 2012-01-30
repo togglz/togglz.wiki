@@ -59,7 +59,7 @@ public void doFilter(ServletRequest request, ServletResponse response, FilterCha
 The register the `ThreadLocaleFeatureUserProvider` in your `FeatureManagerConfiguration` like this:
 
 ```java
-public class FileBasedTogglzConfiguration implements FeatureManagerConfiguration {
+public class MyTogglzConfiguration implements FeatureManagerConfiguration {
 
     /* ..... */ 
 
@@ -70,4 +70,38 @@ public class FileBasedTogglzConfiguration implements FeatureManagerConfiguration
 }
 ```
 
+SeamSecurityFeatureUserProvider
+-------------------------------
 
+This provider implementation offers a very simple way to integrate Togglz with Seam Security. To use this `FeatureUserProvider` register it in your `FeatureManagerConfiguration` like this:
+
+```java
+public class MyTogglzConfiguration implements FeatureManagerConfiguration {
+
+    /* ..... */ 
+
+    @Override
+    public FeatureUserProvider getFeatureUserProvider() {
+        return new SeamSecurityFeatureUserProvider();
+    }
+}
+```
+
+Now implement an authorizer method `@FeatureAdmin` like this:
+
+```java
+public class SeamSecurityAuthorizer {
+
+    @Secures
+    @FeatureAdmin
+    public boolean isFeatureAdmin(Identity identity) {
+        // return true if the current user is allowed to toggle features
+    }
+    
+}
+```
+
+SpringSecurityFeatureUserProvider
+---------------------------------
+
+TODO
