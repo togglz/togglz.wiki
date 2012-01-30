@@ -18,7 +18,7 @@ This class is especially useful if your application is integrated with the authe
 The the following implementation of `FeatureManagerConfiguration` for an example:
 
 ```java
-public class FileBasedTogglzConfiguration implements FeatureManagerConfiguration {
+public class MyTogglzConfiguration implements FeatureManagerConfiguration {
 
     /* ..... */ 
 
@@ -32,13 +32,14 @@ public class FileBasedTogglzConfiguration implements FeatureManagerConfiguration
 ThreadLocalFeatureUserProvider
 ------------------------------
 
-Many applications are using servlet filters to implement authentication. In these scenario authentication is typically done for a single request received by the application. If you are using such a pattern for user authentication you can use `ThreadLocalFeatureUserProvider` to tell Togglz about the current user.
+Many applications are using servlet filters to implement authentication. In these scenarios authentication is typically done for a single request received by the application. If you are using such a pattern for user authentication you can use `ThreadLocalFeatureUserProvider` to tell Togglz about the current user.
 
-This implementation offers the possibility to store the current user in a ThreadLocal object for the current thread. The only thing you have to do is to set the current user from your filter like this:
+This implementation allows to store the current user in a ThreadLocal object for the current request. The only thing you have to do is to set the current user from your filter like this:
 
 ```java
 @Override
-public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) 
+        throws IOException, ServletException {
 
     String username = ...;
     boolean isAdmin = ...;
@@ -53,7 +54,20 @@ public void doFilter(ServletRequest request, ServletResponse response, FilterCha
     }
 
 }
+```
 
+The register the `ThreadLocaleFeatureUserProvider` in your `FeatureManagerConfiguration` like this:
+
+```java
+public class FileBasedTogglzConfiguration implements FeatureManagerConfiguration {
+
+    /* ..... */ 
+
+    @Override
+    public FeatureUserProvider getFeatureUserProvider() {
+        return new ThreadLocaleFeatureUserProvider();
+    }
+}
 ```
 
 
