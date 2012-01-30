@@ -87,7 +87,7 @@ public class MyTogglzConfiguration implements FeatureManagerConfiguration {
 }
 ```
 
-Now implement an authorizer method `@FeatureAdmin` like this:
+Now implement an authorizer method for `@FeatureAdmin` like this:
 
 ```java
 public class SeamSecurityAuthorizer {
