@@ -73,7 +73,17 @@ public class MyTogglzConfiguration implements FeatureManagerConfiguration {
 SeamSecurityFeatureUserProvider
 -------------------------------
 
-This provider implementation offers a very simple way to integrate Togglz with Seam Security. To use this `FeatureUserProvider` register it in your `FeatureManagerConfiguration` like this:
+This provider implementation offers a very simple way to integrate Togglz with Seam Security. This provider can be used after adding the following dependency to your project:
+
+```xml
+<dependency>
+  <groupId>de.chkal.togglz</groupId>
+  <artifactId>togglz-seam-security</artifactId>
+  <version>${togglz.version}</version>
+</dependency>
+```
+
+To use this `FeatureUserProvider`, register it in your `FeatureManagerConfiguration` like this:
 
 ```java
 public class MyTogglzConfiguration implements FeatureManagerConfiguration {
@@ -104,4 +114,26 @@ public class SeamSecurityAuthorizer {
 SpringSecurityFeatureUserProvider
 ---------------------------------
 
-TODO
+This implementation provides a way to integrate Togglz with Spring Security. To use this provider you have to add the following dependency to your project.
+
+```xml
+<dependency>
+  <groupId>de.chkal.togglz</groupId>
+  <artifactId>togglz-spring-security</artifactId>
+  <version>${togglz.version}</version>
+</dependency>
+```
+
+To configure Togglz to use this provider, add it to your `FeatureManagerConfiguration`. Please note that you have to specify an authority name in the constructor of the class. Users with this authority will automatically be able to perform Togglz administration tasks.
+
+```java
+public class MyTogglzConfiguration implements FeatureManagerConfiguration {
+
+    /* ..... */ 
+
+    @Override
+    public FeatureUserProvider getFeatureUserProvider() {
+        return new SpringSecurityFeatureUserProvider("ADMIN_AUTHORITY");
+    }
+}
+```
