@@ -7,7 +7,7 @@ As first step it is recommended to add a property to you pom holding the Togglz 
 
 ```
 <properties>
-  <togglz.version>1.0.0.Alpha1</togglz.version>
+  <togglz.version>1.0.0.Alpha2</togglz.version>
 </properties>
 ```
 
