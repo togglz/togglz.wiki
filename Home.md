@@ -8,6 +8,7 @@ Welcome to the togglz wiki!
 
 # Reference Guide
 
+* [[Overview]]
 * [[Installation]]
 * [[Configuration]]
 * [[Usage]]
