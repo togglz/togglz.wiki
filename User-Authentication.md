@@ -77,7 +77,7 @@ This provider implementation offers a very simple way to integrate Togglz with S
 
 ```xml
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-seam-security</artifactId>
   <version>${togglz.version}</version>
 </dependency>
@@ -118,7 +118,7 @@ This implementation provides a way to integrate Togglz with Spring Security. To 
 
 ```xml
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-spring-security</artifactId>
   <version>${togglz.version}</version>
 </dependency>
