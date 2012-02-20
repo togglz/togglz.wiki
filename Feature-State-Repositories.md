@@ -71,4 +71,3 @@ public class DatabaseTogglzConfiguration implements FeatureManagerConfiguration 
 ```
 
 Please note that you won't have to manually create any database tables for the repository to work correctly. `JDBCFeatureStateRepository` will automatically create the required table on the first connection to the database. 
-
