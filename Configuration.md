@@ -107,7 +107,7 @@ If you don't use Spring or CDI, you will have to add a context parameter to your
 
 ```
 <context-param>
-  <param-name>de.chkal.togglz.core.config.FeatureManagerConfiguration</param-name>
+  <param-name>org.togglz.core.config.FeatureManagerConfiguration</param-name>
   <param-value>com.example.myapp.MyTogglzConfiguration</param-value>
 </context-param>
 ``` 
