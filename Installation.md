@@ -7,7 +7,7 @@ As first step it is recommended to add a property to you pom holding the Togglz 
 
 ```
 <properties>
-  <togglz.version>1.0.0.Alpha2</togglz.version>
+  <togglz.version>1.0.0.Alpha3</togglz.version>
 </properties>
 ```
 
@@ -28,28 +28,28 @@ If your application uses CDI or Spring, you will typically want to add the corre
 ```
 <!-- Togglz for Servlet environments (mandatory) -->
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-servlet</artifactId>
   <version>${togglz.version}</version>
 </dependency>
 
 <!-- CDI integration (optional) -->
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-cdi</artifactId>
   <version>${togglz.version}</version>
 </dependency>
 
 <!-- Spring integration (optional) -->
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-spring</artifactId>
   <version>${togglz.version}</version>
 </dependency>
 
 <!-- JSF integration (optional) -->
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-jsf</artifactId>
   <version>${togglz.version}</version>
 </dependency> 
@@ -61,7 +61,7 @@ If you deploy your application to a container supporting Servlet 3.0, you won't 
 <!-- Togglz configuration for Servlet 2.5 and earlier -->
 <filter>
   <filter-name>TogglzFilter</filter-name>
-  <filter-class>de.chkal.togglz.servlet.TogglzFilter</filter-class>
+  <filter-class>org.togglz.servlet.TogglzFilter</filter-class>
 </filter>
 <filter-mapping>
   <filter-name>TogglzFilter</filter-name>
