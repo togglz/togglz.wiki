@@ -14,21 +14,21 @@ First add following dependencies to your project:
 <dependency>
   <groupId>org.togglz</groupId>
   <artifactId>togglz-servlet</artifactId>
-  <version>1.0.0.Alpha2</version>
+  <version>1.0.0.Alpha3</version>
 </dependency>
 
 <!-- CDI integration (optional) -->
 <dependency>
   <groupId>org.togglz</groupId>
   <artifactId>togglz-cdi</artifactId>
-  <version>1.0.0.Alpha2</version>
+  <version>1.0.0.Alpha3</version>
 </dependency>
 
 <!-- Spring integration (optional) -->
 <dependency>
   <groupId>org.togglz</groupId>
   <artifactId>togglz-spring</artifactId>
-  <version>1.0.0.Alpha2</version>
+  <version>1.0.0.Alpha3</version>
 </dependency>
 ```
 
@@ -126,7 +126,7 @@ To enable the embedded Togglz admin console, add the following dependency to you
 <dependency>
   <groupId>org.togglz</groupId>
   <artifactId>togglz-console</artifactId>
-  <version>1.0.0.Alpha2</version>
+  <version>1.0.0.Alpha3</version>
 </dependency> 
 ```
 
@@ -155,7 +155,7 @@ To make use of the JSF integration features, add the following module to your po
 <dependency>
   <groupId>org.togglz</groupId>
   <artifactId>togglz-jsf</artifactId>
-  <version>1.0.0.Alpha2</version>
+  <version>1.0.0.Alpha3</version>
 </dependency> 
 ```
 
