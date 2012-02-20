@@ -12,21 +12,21 @@ First add following dependencies to your project:
 
 <!-- Togglz for Servlet environments (mandatory) -->
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-servlet</artifactId>
   <version>1.0.0.Alpha2</version>
 </dependency>
 
 <!-- CDI integration (optional) -->
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-cdi</artifactId>
   <version>1.0.0.Alpha2</version>
 </dependency>
 
 <!-- Spring integration (optional) -->
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-spring</artifactId>
   <version>1.0.0.Alpha2</version>
 </dependency>
@@ -48,7 +48,7 @@ Otherwise you have to add the following filter declaration to your `/WEB-INF/web
 ```
 <filter>
   <filter-name>TogglzFilter</filter-name>
-  <filter-class>de.chkal.togglz.servlet.TogglzFilter</filter-class>
+  <filter-class>org.togglz.servlet.TogglzFilter</filter-class>
 </filter>
 <filter-mapping>
   <filter-name>TogglzFilter</filter-name>
@@ -124,7 +124,7 @@ To enable the embedded Togglz admin console, add the following dependency to you
 ```
 <!-- Togglz Admin Console -->
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-console</artifactId>
   <version>1.0.0.Alpha2</version>
 </dependency> 
@@ -135,7 +135,7 @@ If you deploy your application to a Servlet 3.0 container, you won't have to do 
 ```
 <servlet>
   <servlet-name>TogglzConsoleServlet</servlet-name>
-  <servlet-class>de.chkal.togglz.console.TogglzConsoleServlet</servlet-class>
+  <servlet-class>org.togglz.console.TogglzConsoleServlet</servlet-class>
 </servlet>
 <servlet-mapping>
   <servlet-name>TogglzConsoleServlet</servlet-name>
@@ -153,7 +153,7 @@ To make use of the JSF integration features, add the following module to your po
 ```
 <!-- JSF integration -->
 <dependency>
-  <groupId>de.chkal.togglz</groupId>
+  <groupId>org.togglz</groupId>
   <artifactId>togglz-jsf</artifactId>
   <version>1.0.0.Alpha2</version>
 </dependency> 
