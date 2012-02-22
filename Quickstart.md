@@ -44,7 +44,7 @@ The artifacts are available in this Maven repository:
 
 If you deploy your application to a Servlet 3.0 container, you won't have to do any further configuration.
 In case your container doesn't support Servlet 3.0, you have to manually register the required Filter. Please 
-refer to [[Installation]] for details
+refer to [[Installation]] for details.
 
 
 Configuration
@@ -84,7 +84,7 @@ public class DemoConfiguration implements FeatureManagerConfiguration {
     }
 
     public FeatureUserProvider getFeatureUserProvider() {
-        return new NoOpFeatureUserProvider();
+        return new ServletFeatureUserProvider();
     }
 
 }
@@ -93,8 +93,8 @@ public class DemoConfiguration implements FeatureManagerConfiguration {
 See the following short description for a description of each method:
 
 * `getFeatureClass()`: This method is used to tell Togglz about your feature enum. Just return the class of the enum here.
-* `getFeatureStateRepository()`: This method must return the feature state repository which is responsible to persist the state of features (is a feature enabled or disabled, for which users is it enabled, etc.)
-* `getFeatureUserProvider()`: This method returns a provider class that is responsible to tell the FeatureManager which is the *current user*.
+* `getFeatureStateRepository()`: This method must return the feature state repository which is responsible to persist the state of features. This example uses the `FileBasedRepository` which uses Java property files to save the feature state. But Toggles provides several other implementations. Please refer to [[Feature State Repositories]] for details.
+* `getFeatureUserProvider()`: This method returns a provider class that is responsible to tell the FeatureManager which is the *current user*. Togglz provides out-of-the-box integration with many popular security frameworks. Please refer to [[User Authentication]] for details.
 
 Usage
 -----
@@ -110,6 +110,10 @@ if( MyFeatures.FEATURE_ONE.isActive() ) {
 Admin Console
 -------------
 
+Togglz ships with an embedded admin console that allows you to toggle your features:
+
+![admin-console](http://i.imgur.com/nUflJ.png)
+
 To enable the embedded Togglz admin console, add the following dependency to your `pom.xml`:
 
 ```
@@ -121,18 +125,7 @@ To enable the embedded Togglz admin console, add the following dependency to you
 </dependency> 
 ```
 
-If you deploy your application to a Servlet 3.0 container, you won't have to do any further configuration. If your container doesn't support Servlet 3.0, you will have to add the `TogglzConsoleServlet` to your `/WEB-INF/web.xml` like this:
-
-```
-<servlet>
-  <servlet-name>TogglzConsoleServlet</servlet-name>
-  <servlet-class>org.togglz.console.TogglzConsoleServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-  <servlet-name>TogglzConsoleServlet</servlet-name>
-  <url-pattern>/togglz/*</url-pattern>
-</servlet-mapping>
-```
+If you deploy your application to a Servlet 3.0 container, you won't have to do any further configuration. If your container doesn't support Servlet 3.0, you will have to manually add the `TogglzConsoleServlet` to your `/WEB-INF/web.xml`. Please refer to [[Installation]] for details.
 
 The admin console will be available in a virtual path named `togglz` within you application. So if you application is deployed to a context path named `myapp` within the container, you will have to use the following URL: [http://localhost:8080/myapp/togglz/](http://localhost:8080/myapp/togglz/)
 
