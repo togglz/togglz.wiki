@@ -43,18 +43,9 @@ The artifacts are available in this Maven repository:
 ```
 
 If you deploy your application to a Servlet 3.0 container, you won't have to do any further configuration.
-Otherwise you have to add the following filter declaration to your `/WEB-INF/web.xml`:
+In case your container doesn't support Servlet 3.0, you have to manually register the required Filter. Please 
+refer to [[Installation]] for details
 
-```
-<filter>
-  <filter-name>TogglzFilter</filter-name>
-  <filter-class>org.togglz.servlet.TogglzFilter</filter-class>
-</filter>
-<filter-mapping>
-  <filter-name>TogglzFilter</filter-name>
-  <url-pattern>/*</url-pattern>
-</filter-mapping>
-```
 
 Configuration
 -------------
