@@ -1,0 +1,37 @@
+# Togglz Release
+
+Prepare environment
+
+    $ export LANG=C
+
+Create local release branch 
+
+    $ git checkout master
+    $ git pull
+    $ git checkout -b release
+
+First a dry run:
+
+    $ mvn clean release:clean
+    $ mvn release:prepare -DdryRun=true
+
+Now the real release:
+
+    $ mvn clean release:clean
+    $ mvn release:prepare
+    $ mvn release:perform
+
+Log into Sonatype OSS. Then "close" and "release" the staging repository.
+
+Now create javadocs and distribution ZIPs
+
+    $ git checkout 1.0.0.Final
+    $ mvn -DskipTests clean install javadoc:aggregate
+
+Merge everything to master:
+
+    $ git checkout master
+    $ git merge release
+    $ git branch -d release
+    $ git push
+    $ git push --tags
