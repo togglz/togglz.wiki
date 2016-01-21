@@ -4,6 +4,10 @@ Prepare environment
 
     $ export LANG=C
 
+Verify the OSGi version is correct:
+
+    $ grep osgi.bundles.version pom.xml 
+
 Create local release branch 
 
     $ git checkout master
