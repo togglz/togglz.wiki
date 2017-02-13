@@ -17,13 +17,13 @@ Create local release branch 
 First a dry run:
 
     $ mvn clean release:clean
-    $ mvn release:prepare -DdryRun=true
+    $ mvn release:prepare -Dgpg.executable=gpg2 -DdryRun=true
 
 Now the real release:
 
     $ mvn clean release:clean
-    $ mvn release:prepare
-    $ mvn release:perform
+    $ mvn release:prepare -Dgpg.executable=gpg2
+    $ mvn release:perform -Dgpg.executable=gpg2
 
 Log into Sonatype OSS. Then "close" and "release" the staging repository.
 
