@@ -2,6 +2,23 @@
 
 ## Prepare environment
 
+Make sure your `~/.m2/settings.xml` contains your Sonatype OSS credentials:
+
+    ...
+    <servers>
+      <server>
+        <id>sonatype-nexus-staging</id>
+        <username>...</username>
+        <password>...</password>
+      </server>
+      <server>
+        <id>sonatype-nexus-snapshots</id>
+        <username>...</username>
+        <password>...</password>
+      </server>
+    </servers>
+    ...
+
 Prepare your shell environment (this fixes various issues with older `maven-release-plugin` version):
 
     $ export LANG=C
