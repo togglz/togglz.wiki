@@ -35,9 +35,9 @@ managed by some application container (like Spring, CDI, Guice) by their type.
 ### Application managed FeatureManager
 
 This mode has been added in a later version of Togglz. The basic idea is to let
-the application manage the life cycle of the FeatureManager itself. So if your
+the application manage the life cycle of the FeatureManager itself. So, if your
 application uses Spring for example, you could configure the FeatureManager
-in your beans.xml and the FeatureManager would end up beeing a standard Spring 
+in your beans.xml and the FeatureManager would end up being a standard Spring 
 bean. If you use Togglz this way, Togglz will effectively use 
 `BeanFinderFeatureManagerProvider` to lookup the BeanManager. This means that
 
@@ -45,8 +45,8 @@ bean. If you use Togglz this way, Togglz will effectively use
 
 The bootstrapping process of Togglz is triggered by `TogglzFilter`. 
 
-First the filter tries to auto-detect which of the two modes of managing the 
-FeatureManager the application wants to use. It does so testing if any of the
+First, the filter tries to auto-detect which of the two modes, of managing the 
+FeatureManager, the application wants to use. It does so by testing if any of the
 FeatureManagerProvider implementations provides a FeatureManager. If so, the 
 bootstrapping process is stopped, because `FeatureContext` will be able
 to resolve the manager correctly.
@@ -59,7 +59,7 @@ be registered with the ContextClassLoaderFeatureManagerProvider which means
 that after this bootstrapping process this particular FeatureManagerProvider
 will be able to resolve the manager.
 
-This auto-dection should work find in practice. However, you can set the
+This auto-detection should work find in practice. However, you can set the
 Servlet context attribute `org.togglz.FEATURE_MANAGER_PROVIDED` to bypass
 the auto-detection. If this attribute is set to `true`, Togglz will assume
 that the application manages the FeatureManager.
