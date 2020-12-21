@@ -19,16 +19,6 @@ Make sure your `~/.m2/settings.xml` contains your Sonatype OSS credentials:
     </servers>
     ...
 
-Prepare your shell environment (this fixes various issues with older `maven-release-plugin` version):
-
-    $ export LANG=C
-
-Verify the OSGi version is correct:
-
-    $ grep osgi.bundles.version pom.xml 
-
-Now you are ready to proceed.
-
 ## Push the release to Sonatype OSSRH
 
 Create local release branch 
